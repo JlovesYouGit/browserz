@@ -1,0 +1,16 @@
+{
+  "name": "@ai-browser/ai-engine",
+  "version": "1.0.0",
+  "description": "AI engine for the browser using Hugging Face models",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "@ai-browser/shared": "^1.0.0",
+    "@huggingface/transformers": "^3.7.6",
+    "@huggingface/inference": "^2.6.0"
+  }
+}

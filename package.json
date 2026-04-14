@@ -1,0 +1,23 @@
+{
+  "name": "ai-browser-monorepo",
+  "version": "1.0.0",
+  "description": "AI-powered browser with Hugging Face integration",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "dev": "npm run dev --workspaces",
+    "test": "npm run test --workspaces",
+    "clean": "node -e \"console.log('Clean script not implemented')\"",
+    "lint": "node -e \"console.log('Lint script not implemented')\""
+  },
+  "devDependencies": {
+    "@rollup/rollup-win32-x64-msvc": "^4.53.2",
+    "turbo": "^1.10.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

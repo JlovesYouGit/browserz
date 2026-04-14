@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Information Aggregation Browser</title>
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --dark: #2b2d42;
+            --light: #f8f9fa;
+            --danger: #e63946;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .search-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        input, select, button {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        input {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: var(--secondary);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            background: #e9ecef;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .results-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .result-item {
+            border-bottom: 1px solid #eee;
+            padding: 1.5rem 0;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-title {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .result-url {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .result-content {
+            margin-bottom: 1rem;
+        }
+        
+        .credibility-score {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .credibility-high {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .credibility-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .credibility-low {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            display: none;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-radius: 50%;
+            border-top: 4px solid var(--primary);
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Advanced Information Aggregation Browser</h1>
+            <p class="subtitle">Intelligent browsing with AI-powered research and fact verification</p>
+        </header>
+        
+        <section class="search-section">
+            <div class="tabs">
+                <div class="tab active" data-tab="research">Research</div>
+                <div class="tab" data-tab="browse">Browse</div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Enter your research topic or URL...">
+                <button id="searchButton">Search</button>
+            </div>
+            
+            <div class="options">
+                <label>
+                    <input type="checkbox" id="torEnabled" checked> 
+                    Use Tor Network
+                </label>
+            </div>
+        </section>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Processing your request... This may take a moment.</p>
+        </div>
+        
+        <div class="error" id="error"></div>
+        
+        <section class="results-section" id="resultsSection">
+            <h2>Results</h2>
+            <div id="results"></div>
+        </section>
+        
+        <footer>
+            <p>Advanced Information Aggregation Browser &copy; 2025 | All research processed locally with AI</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM Elements
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const tabs = document.querySelectorAll('.tab');
+        const resultsDiv = document.getElementById('results');
+        const loadingDiv = document.getElementById('loading');
+        const errorDiv = document.getElementById('error');
+        const resultsSection = document.getElementById('resultsSection');
+        
+        // State
+        let activeTab = 'research';
+        
+        // Tab switching
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                activeTab = tab.dataset.tab;
+                
+                // Update placeholder
+                if (activeTab === 'research') {
+                    searchInput.placeholder = 'Enter your research topic...';
+                } else {
+                    searchInput.placeholder = 'Enter URL to browse...';
+                }
+            });
+        });
+        
+        // Search functionality
+        searchButton.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+        
+        async function performSearch() {
+            const query = searchInput.value.trim();
+            if (!query) return;
+            
+            // Show loading
+            loadingDiv.style.display = 'block';
+            errorDiv.style.display = 'none';
+            resultsDiv.innerHTML = '';
+            
+            try {
+                let response;
+                const baseUrl = 'http://localhost:8000';
+                
+                if (activeTab === 'research') {
+                    // Research query
+                    response = await fetch(`${baseUrl}/search`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ query: query })
+                    });
+                } else {
+                    // Browse URL
+                    response = await fetch(`${baseUrl}/browse`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({ url: query })
+                    });
+                }
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                displayResults(data);
+            } catch (error) {
+                showError(`Error: ${error.message}`);
+            } finally {
+                loadingDiv.style.display = 'none';
+            }
+        }
+        
+        function displayResults(data) {
+            resultsSection.style.display = 'block';
+            
+            if (activeTab === 'research') {
+                displayResearchResults(data);
+            } else {
+                displayBrowseResults(data);
+            }
+        }
+        
+        function displayResearchResults(data) {
+            let html = '';
+            
+            // Initial response
+            html += `
+                <div class="result-item">
+                    <h3 class="result-title">Initial Response</h3>
+                    <div class="result-content">${data.initial_response || 'No initial response'}</div>
+                </div>
+            `;
+            
+            // Research results
+            if (data.research_results && data.research_results.length > 0) {
+                data.research_results.forEach(result => {
+                    html += `
+                        <div class="result-item">
+                            <h3 class="result-title">Research on ${result.topic}</h3>
+                            <div class="result-content">${result.result || 'No content'}</div>
+                        </div>
+                    `;
+                });
+            }
+            
+            // Synthesis
+            if (data.synthesis) {
+                html += `
+                    <div class="result-item">
+                        <h3 class="result-title">Synthesized Summary</h3>
+                        <div class="result-content">${data.synthesis}</div>
+                    </div>
+                `;
+            }
+            
+            resultsDiv.innerHTML = html;
+        }
+        
+        function displayBrowseResults(data) {
+            if (!data.success) {
+                showError(data.error || 'Unknown error occurred');
+                return;
+            }
+            
+            const content = data.content;
+            const credibility = data.credibility;
+            const sourceCheck = data.source_check;
+            
+            let credibilityClass = 'credibility-medium';
+            let credibilityText = 'Medium';
+            
+            if (credibility && credibility.credibility_score !== undefined) {
+                if (credibility.credibility_score >= 0.8) {
+                    credibilityClass = 'credibility-high';
+                    credibilityText = 'High';
+                } else if (credibility.credibility_score <= 0.4) {
+                    credibilityClass = 'credibility-low';
+                    credibilityText = 'Low';
+                }
+            }
+            
+            let html = `
+                <div class="result-item">
+                    <h3 class="result-title">${content.title || 'Untitled'}</h3>
+                    <div class="result-url">${content.url || 'No URL'}</div>
+                    <div class="result-content">${content.content || 'No content'}</div>
+                    <div>
+                        <span class="credibility-score ${credibilityClass}">Credibility: ${credibilityText}</span>
+                    </div>
+                </div>
+            `;
+            
+            resultsDiv.innerHTML = html;
+        }
+        
+        function showError(message) {
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+            resultsSection.style.display = 'none';
+        }
+        
+        // Initialize
+        resultsSection.style.display = 'none';
+    </script>
+</body>
+</html>

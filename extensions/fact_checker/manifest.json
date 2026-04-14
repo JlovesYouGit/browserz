@@ -1,0 +1,7 @@
+{
+  "name": "fact_checker",
+  "version": "1.0.0",
+  "description": "Verifies information and checks source credibility",
+  "main": "main.py",
+  "permissions": ["content_analysis", "network_access"]
+}

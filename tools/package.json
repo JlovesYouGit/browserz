@@ -1,0 +1,10 @@
+{
+  "name": "@ai-browser/tools",
+  "version": "1.0.0",
+  "description": "Development tools for the AI Browser",
+  "private": true,
+  "scripts": {
+    "analyze": "node bundle-analyzer/analyze.js",
+    "audit": "node audit-script/audit.js"
+  }
+}

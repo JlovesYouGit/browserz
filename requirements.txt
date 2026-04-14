@@ -1,0 +1,33 @@
+# Core dependencies
+selenium==4.15.0
+beautifulsoup4==4.12.2
+requests==2.31.0
+fastapi==0.104.1
+uvicorn==0.24.0
+python-dotenv==1.0.0
+transformers==4.34.0
+torch==2.1.0
+tokenizers==0.14.0
+accelerate==0.24.0
+huggingface-hub==0.16.4
+
+# Security and networking
+cryptography==41.0.7
+pycryptodome==3.19.0
+stem==1.8.2
+
+# Web framework
+streamlit==1.28.1
+flask==3.0.0
+
+# Data processing
+pandas==2.1.3
+numpy==1.26.2
+scikit-learn==1.3.2
+
+# Blockchain (for decentralization)
+web3==6.11.0
+
+# Utilities
+python-dateutil==2.8.2
+lxml==4.9.3

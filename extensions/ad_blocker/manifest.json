@@ -1,0 +1,7 @@
+{
+  "name": "ad_blocker",
+  "version": "1.0.0",
+  "description": "Blocks advertisements and trackers",
+  "main": "main.py",
+  "permissions": ["content_access", "network_filtering"]
+}

@@ -1,0 +1,3 @@
+"""
+Core browser functionality package
+"""
